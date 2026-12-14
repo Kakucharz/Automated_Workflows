@@ -55,3 +55,26 @@ FROM processing_attempts
 WHERE status='succeeded' AND json_extract(receipt_json,'$.contract')='optical-product-v1';
 
 -- Add your own question, SQL and interpretation below.
+SELECT a.attempt_id, a.status AS execution_status, q.outcome, q.assessment_id,
+       json_extract(q.policy_json,'$.minimum_valid_fraction') AS policy_minimum,
+       json_extract(q.metrics_json,'$.valid_fraction') AS valid_fraction
+FROM processing_attempts AS a JOIN latest_scientific_qc AS q USING(attempt_id)
+WHERE a.status='succeeded' AND q.outcome='rejected' ORDER BY q.assessment_id
+
+SELECT a.request_id, a.attempt_id,
+       json_extract(r.normalized_json,'$.product.name') AS product,
+       COUNT(o.role) AS named_outputs, group_concat(o.role, ', ') AS roles
+FROM processing_attempts AS a
+JOIN processing_requests AS r USING(request_id)
+JOIN processing_outputs  AS o USING(attempt_id)
+WHERE a.status='succeeded'
+GROUP BY a.request_id, a.attempt_id
+HAVING COUNT(o.role) > 1
+ORDER BY a.started_at
+
+SELECT q.assessment_id, q.assessed_at, q.outcome,
+       json_extract(q.policy_json,'$.minimum_valid_fraction') AS minimum_valid_fraction,
+       json_extract(q.metrics_json,'$.valid_fraction') AS observed_valid_fraction
+FROM scientific_qc_assessments AS q
+WHERE q.attempt_id = ?
+ORDER BY q.assessment_id

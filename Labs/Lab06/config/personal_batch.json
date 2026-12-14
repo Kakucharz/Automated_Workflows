@@ -4,21 +4,215 @@
   "max_attempts": 2,
   "jobs": [
     {
-      "member_id": "my_aoi_my_product",
-      "item_id": "REPLACE_WITH_AN_ITEM_FROM_SEARCH",
+      "member_id": "kazimierza_20241010_autumn_rosettes",
+      "item_id": "S2B_T34UDA_20241010T094629_L2A",
       "aoi_bbox": [
-        19.91,
-        50.04,
-        19.94,
-        50.06
+        20.5,
+        50.21,
+        20.56,
+        50.25
       ],
-      "product": "my_product",
-      "plugin": "../extensions/my_product.py",
+      "product": "rapeseed_ndyi",
+      "plugin": "../extensions/rapeseed_ndyi.py",
       "parameters": {
-        "epsilon": 1e-06
+        "epsilon": 1e-06,
+        "ndyi_threshold": 0.4,
+        "ndvi_minimum": 0.3
       },
       "preparation": {
-        "resolution_m": 20,
+        "resolution_m": 10,
+        "mask_policy": "scl",
+        "excluded_scl": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "member_id": "kazimierza_20250413_spring_regrowth",
+      "item_id": "S2C_T34UDA_20250413T094240_L2A",
+      "aoi_bbox": [
+        20.5,
+        50.21,
+        20.56,
+        50.25
+      ],
+      "product": "rapeseed_ndyi",
+      "plugin": "../extensions/rapeseed_ndyi.py",
+      "parameters": {
+        "epsilon": 1e-06,
+        "ndyi_threshold": 0.4,
+        "ndvi_minimum": 0.3
+      },
+      "preparation": {
+        "resolution_m": 10,
+        "mask_policy": "scl",
+        "excluded_scl": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "member_id": "kazimierza_20250428_flowering_onset",
+      "item_id": "S2B_T34UDA_20250428T094032_L2A",
+      "aoi_bbox": [
+        20.5,
+        50.21,
+        20.56,
+        50.25
+      ],
+      "product": "rapeseed_ndyi",
+      "plugin": "../extensions/rapeseed_ndyi.py",
+      "parameters": {
+        "epsilon": 1e-06,
+        "ndyi_threshold": 0.4,
+        "ndvi_minimum": 0.3
+      },
+      "preparation": {
+        "resolution_m": 10,
+        "mask_policy": "scl",
+        "excluded_scl": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "member_id": "kazimierza_20250503_flowering",
+      "item_id": "S2C_T34UDA_20250503T094649_L2A",
+      "aoi_bbox": [
+        20.5,
+        50.21,
+        20.56,
+        50.25
+      ],
+      "product": "rapeseed_ndyi",
+      "plugin": "../extensions/rapeseed_ndyi.py",
+      "parameters": {
+        "epsilon": 1e-06,
+        "ndyi_threshold": 0.4,
+        "ndvi_minimum": 0.3
+      },
+      "preparation": {
+        "resolution_m": 10,
+        "mask_policy": "scl",
+        "excluded_scl": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "member_id": "kazimierza_20250612_pods",
+      "item_id": "S2C_T34UDA_20250612T094050_L2A",
+      "aoi_bbox": [
+        20.5,
+        50.21,
+        20.56,
+        50.25
+      ],
+      "product": "rapeseed_ndyi",
+      "plugin": "../extensions/rapeseed_ndyi.py",
+      "parameters": {
+        "epsilon": 1e-06,
+        "ndyi_threshold": 0.4,
+        "ndvi_minimum": 0.3
+      },
+      "preparation": {
+        "resolution_m": 10,
+        "mask_policy": "scl",
+        "excluded_scl": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "member_id": "kazimierza_20250702_ripening",
+      "item_id": "S2C_T34UDA_20250702T094650_L2A",
+      "aoi_bbox": [
+        20.5,
+        50.21,
+        20.56,
+        50.25
+      ],
+      "product": "rapeseed_ndyi",
+      "plugin": "../extensions/rapeseed_ndyi.py",
+      "parameters": {
+        "epsilon": 1e-06,
+        "ndyi_threshold": 0.4,
+        "ndvi_minimum": 0.3
+      },
+      "preparation": {
+        "resolution_m": 10,
+        "mask_policy": "scl",
+        "excluded_scl": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "member_id": "kazimierza_20250813_after_harvest",
+      "item_id": "S2A_T34UDA_20250813T094043_L2A",
+      "aoi_bbox": [
+        20.5,
+        50.21,
+        20.56,
+        50.25
+      ],
+      "product": "rapeseed_ndyi",
+      "plugin": "../extensions/rapeseed_ndyi.py",
+      "parameters": {
+        "epsilon": 1e-06,
+        "ndyi_threshold": 0.4,
+        "ndvi_minimum": 0.3
+      },
+      "preparation": {
+        "resolution_m": 10,
         "mask_policy": "scl",
         "excluded_scl": [
           0,

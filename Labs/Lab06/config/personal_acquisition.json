@@ -1,18 +1,26 @@
 {
   "aois": {
-    "my_aoi": [
-      19.91,
-      50.04,
-      19.94,
-      50.06
+    "kazimierza_fields": [
+      20.5,
+      50.21,
+      20.56,
+      50.25
     ]
   },
   "item_ids": [
-    "REPLACE_WITH_AN_ITEM_FROM_SEARCH"
+    "S2B_T34UDA_20241010T094629_L2A",
+    "S2C_T34UDA_20250413T094240_L2A",
+    "S2B_T34UDA_20250428T094032_L2A",
+    "S2C_T34UDA_20250503T094649_L2A",
+    "S2C_T34UDA_20250612T094050_L2A",
+    "S2C_T34UDA_20250702T094650_L2A",
+    "S2A_T34UDA_20250813T094043_L2A"
   ],
   "bands": [
+    "blue",
+    "green",
+    "red",
     "nir",
-    "swir16",
     "scl"
   ]
 }

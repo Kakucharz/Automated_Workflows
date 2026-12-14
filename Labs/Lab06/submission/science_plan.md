@@ -1,23 +1,23 @@
 # My scientific product
 
-Name:
+Name: Karolina Kucharz
 
-Scientific question:
+Scientific question: When does winter oilseed rape (rzepak ozimy) flower in a farmed area south-east of Kazimierza Wielka (north-east of Kraków) in the 2024/25 season, and how large is the candidate flowering area at its peak compared with the stages before (green regrowth) and after (pod ripening, harvest)?
 
-Product name, method/equation and authoritative source:
+Product name, method/equation and authoritative source: rapeseed_ndyi (extensions/rapeseed_ndyi.py, version 1.0.0). NDYI = (green − blue) / (green + blue) — Normalized Difference Yellowness Index. A vegetation gate uses NDVI = (nir − red) / (nir + red). A pixel is a flowering candidate if NDYI > ndyi_threshold and NDVI ≥ ndvi_minimum.
 
-Required bands and why they measure the relevant property:
+Required bands and why they measure the relevant property: blue (B02) and green (B03): yellow petals reflect green strongly and absorb blue, so NDYI rises during flowering. red (B04) and nir (B08): NDVI separates flowering vegetation (still high NIR) from bare or yellowish soil, which can also have positive NDYI. All four are native 10 m bands; scl (scene classification) is added for screening.
 
-AOI name(s), exact bbox(es), and reason for selecting them:
+AOI name(s), exact bbox(es), and reason for selecting them: kazimierza_fields = [20.50, 50.21, 20.56, 50.25] (west, south, east, north; EPSG:4326), about 4.3 × 4.5 km, ≈193 000 pixels at 10 m. Intensively farmed arable land south-east of Kazimierza Wielka (fertile loess soils of northern Lesser Poland), inside Sentinel-2 tile 34UDA (UTM x 464 323–468 630 m, y 5 562 073–5 566 547 m; the tile spans x 399 960–509 760, y 5 490 240–5 600 040). Selected after visual inspection of Sentinel-2 L2A true-colour imagery in the Copernicus Browser on 2025-05-03, which showed several bright yellow (flowering rapeseed) fields in this area. A first candidate near Proszowice was rejected because it contained fewer yellow fields.
 
-Acquisition IDs and dates; why these dates are appropriate:
+Acquisition IDs and dates; why these dates are appropriate: TO FILL after search: one clear scene per stage — autumn 2024 (rosettes), early spring 2025 (regrowth), late April–May 2025 (flowering; ideally two dates around the peak), late June 2025 (pods), July/August 2025 (after harvest). Chosen for low cloud inside the AOI, not only low tile cloud cover. Two overlapping tile records of the same overpass are not independent dates.
 
-Preparation choices: calibration source, target grid, SCL exclusions, domain restrictions:
+Preparation choices: calibration source, target grid, SCL exclusions, domain restrictions: Calibration: scale/offset from the source asset metadata, applied by the shared preparation (no extra scaling in the extension). Grid: 10 m (all four bands are native 10 m, so no resampling of reflectance is needed). SCL: default exclusions 0, 1, 2, 3, 7, 8, 9, 10, 11 (nodata, defective, dark, cloud shadow, unclassified, clouds, cirrus, snow). Vegetation (4), bare soil (5) and water (6) are kept: excluding non-vegetation classes would remove the bare/harvested fields needed for comparison. Risk to check: whether SCL misclassifies bright yellow flowering fields (e.g. as cloud). Check by comparing the valid mask with the yellow fields in true colour on the flowering date.
 
-Output layers, metric(s), and their units:
+Output layers, metric(s), and their units: Layers: ndyi and ndvi (unitless, −1 to 1), flowering (1 candidate flowering, 0 observed not flowering, NaN unknown). Metrics: candidate flowering area (m²) and fraction of observed area; observed area (m2); mean/median/90th-percentile NDYI and mean NDVI (unitless). The seasonal answer comes from comparing these per-date products over their common valid coverage.
 
-One scientifically meaningful parameter to vary:
+One scientifically meaningful parameter to vary: ndyi_threshold (provisional 0.4). It decides which pixels count as flowering. It will be calibrated from the NDYI distribution of confirmed flowering fields versus other fields on the peak date, and the change creates a new request.
 
-What observation or reference could reveal a wrong implementation?
+What observation or reference could reveal a wrong implementation? (1) Hand calculation of several real pixels from raw stored values × scale + offset (tests/test_rapeseed_ndyi.py covers the equation, band order, sign and invalid pixels with hand-calculated values). (2) True-colour imagery of the flowering date: candidate pixels must coincide with visibly yellow fields; a swapped band order would give negative NDYI there. (3) Seasonal behaviour: NDYI over the rapeseed fields should peak at flowering and be lower before and after.
 
-Main limitation or confounding factor:
+Main limitation or confounding factor: NDYI detects "yellowness", not rapeseed itself: other yellow surfaces (some bare soils, ripening cereals in June, yellow-flowering weeds) can be false detections, and partially covered or mixed boundary pixels lower the signal. Flowering lasts only a few weeks, so cloudy weather can hide the peak. No field boundaries or crop declarations are used, so the area is a candidate estimate, not a verified crop area.
